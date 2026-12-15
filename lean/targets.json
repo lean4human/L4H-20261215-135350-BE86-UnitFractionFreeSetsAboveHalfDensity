@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-135350-BE86-UnitFractionFreeSetsAboveHalfDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "907e8915706fb611de3a19ddb40190c55c56a4e03dbb59616d0f8bdb281d74fc",
+      "source": {
+        "revision": "313c9d499be5e2430b023641aef476d5c038d938",
+        "path": "README.md",
+        "sha256": "c5e6e0aea0b5029a31288b6d757b7cd127053d96ef813162e98a79faf5ff19ce",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, end of printed page 36 through the first paragraph on page 37. The threshold question appears on printed page 37.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the threshold question. Donald Della Pietra's draft of 30 July 2026, Theorem 1.1 and Section 7, gives the positive answer. His companion Lean development establishes the same eventual density improvement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist a real constant $\\varepsilon>0$ and a positive integer $N_0$ such that for every integer $N\\ge N_0$ there is a set $A\\subseteq\\{1,\\ldots,N\\}$ with $|A|>(\\tfrac12+\\varepsilon)N$ that satisfies the following condition?",
+          "title": "The Erdős–Graham Question on Unit-Fraction-Free Sets Above Half Density",
+          "value": "This formalization fixes the uniform density gap and the finite forbidden relation, so a proof can certify a positive answer to the threshold question in the original book."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $\\varepsilon>0$ 和正整数 $N_0$，使得对每个整数 $N\\ge N_0$，都存在集合 $A\\subseteq\\{1,\\ldots,N\\}$，满足 $|A|>(\\tfrac12+\\varepsilon)N$ 以及下述条件？",
+          "title": "Erdős–Graham 的单位分数禁式集合超半密度问题",
+          "value": "该命题固定了统一的密度增量和有限禁式，使证明可以直接验收原著阈值子问的肯定答案。"
+        }
+      }
+    }
+  }
 }
