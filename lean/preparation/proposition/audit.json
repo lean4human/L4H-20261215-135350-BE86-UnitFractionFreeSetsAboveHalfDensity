@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε = 0 被严格排除。由于 |A| ≤ N，成立时 ε 必小于 1/2。",
+      "clause": "fixed-positive-gap",
+      "conclusion": "同一正密度增量适用于所有达到阈值的 N。",
+      "definitions": "ε 是实数，原书密度常数可写成 c = 1/2 + ε。",
+      "dependencies": "用 Mathlib 的实数序与自然数到实数的转换。",
+      "hypotheses": "要求 ε > 0，因而 c > 1/2。",
+      "nonvacuity": "只在个别 N 严格越过一半的集合不能见证固定正增量。",
+      "quantifiers": "ε 的存在量词在区间大小 N 的全称量词之前。",
+      "scope_and_credit": "对应 Erdős 与 Graham 原书印刷第 37 页的固定常数 c。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = N₀ 包含在内。给定任意自然数阈值，可与 1 取最大值获得正阈值。",
+      "clause": "eventual-interval-sizes",
+      "conclusion": "达到阈值的每个区间大小都要有见证。",
+      "definitions": "N₀ 和 N 使用自然数。汉英题面的整数 N 因 N ≥ N₀ > 0 自动为正。",
+      "dependencies": "仅用自然数和自然数序。",
+      "hypotheses": "N₀ 是正整数，并与 ε 一起固定。",
+      "nonvacuity": "从任一有限 N₀ 起有无穷多个 N，不能靠选大阈值消除所有实例。",
+      "quantifiers": "先存在一个 N₀，再对每个 N 检查 N₀ ≤ N。",
+      "scope_and_credit": "最终成立是将原书固定密度问句精确化所用的量词。Della Pietra 定理 1.1 直接覆盖该量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 和 N 均允许入集。0 无法入集，全部分母因此为正。",
+      "clause": "finite-witness",
+      "conclusion": "有限见证提供原书 S_n^* 所属的可行集合。固定 N 下有限个可行集合可取最大基数。",
+      "definitions": "Finset ℕ 与整数闭区间 Finset.Icc 1 N 表示相应有限子集。",
+      "dependencies": "用 Mathlib 的有限集合、闭区间和子集关系。",
+      "hypotheses": "集合包含于区间，且需满足作用于同一个 A 的 admissible。",
+      "nonvacuity": "空集虽满足禁式，却不能在正 N 时满足正的密度下界。",
+      "quantifiers": "在选定 N 后存在 A，A 可以随 N 变化。",
+      "scope_and_credit": "存在可行 A 超过阈值等价于最大可行基数超过同一阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "基数等于阈值时不通过。上游取其正增量的一半即可使上游非严格界推出严格界。",
+      "clause": "strict-cardinality",
+      "conclusion": "Lean 将右侧阈值写在小于号左边，等价于原稿的严格超过。",
+      "definitions": "A.card 是有限集合基数，N 与基数转为实数后比较，1 / 2 为实数除法。",
+      "dependencies": "用 Mathlib 的实数运算、序与有限集合基数。",
+      "hypotheses": "使用 ε > 0、N ≥ N₀ > 0 与 A 的同一见证。",
+      "nonvacuity": "原书上半区有 ⌈N/2⌉ 项，密度趋于 1/2，奇数 N 的取整盈余无法给出固定正增量。",
+      "quantifiers": "每个达到阈值的 N 各自需要一个满足比较的 A，ε 对所有 N 固定。",
+      "scope_and_credit": "复现原书严格大于号。Della Pietra 书面与 Lean 上游提供统一下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 2 包含在内，m = 0 或 1 时前提不成立。",
+      "clause": "all-tail-lengths",
+      "conclusion": "任意右端项数至少为 2，而且允许超过 2。",
+      "definitions": "m 是自然数。Fin m 恰有 m 个元素，从编号 0 到 m − 1。",
+      "dependencies": "用有限索引类型 Fin m。",
+      "hypotheses": "2 ≤ m 限定要排除的右端项数，覆盖原书 m > 1。",
+      "nonvacuity": "例如 1/2 = 1/4 + 1/6 + 1/12，四个分母互异，属于 m = 3 所检查的关系。",
+      "quantifiers": "对任意 a、任意 m 及任意按 m 编号的分母函数 b 检查禁式。",
+      "scope_and_credit": "这一条对应 §4 的任意项数问题，也保留了现代第 301 题的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分母重复的元组不会触发禁式。区间包含条件保证所有受检分母为正。",
+      "clause": "same-set-and-distinctness",
+      "conclusion": "这两处互异约束合起来恰是原稿对整个分母组的两两互异。",
+      "definitions": "a 为单个自然数，b 为 Fin m 到自然数的函数。",
+      "dependencies": "用 Finset 成员关系和 Function.Injective。",
+      "hypotheses": "a 和所有 b i 同属 A。左端与各右端不同，右端之间由单射保证两两不同。",
+      "nonvacuity": "例如 A = {2,3,6} 中三个互异分母同属 A，关系 1/2 = 1/3 + 1/6 确实会触发禁式。",
+      "quantifiers": "对同一 A 逐一检查每个 a 和 b 的取值，对每个右端索引施加成员及互异条件。",
+      "scope_and_credit": "原书写作 elements，现代第 301 题明确要求互异。若允许右端复用，倍二链计数会把最大值固定在 ⌈N/2⌉。相邻的 Szemerédi 问题另有成员范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数零的倒数定义不会进入有效实例。相加使用精确有理数。",
+      "clause": "exact-reciprocal-inequality",
+      "conclusion": "Lean 的 ≠ 与两种语言的 \\ne 一致，禁止对应的单位分数等式。",
+      "definitions": "全部分母先转为有理数再求倒数。Finset.univ 让 Fin m 中的每个索引恰好贡献一项，与原稿从 1 到 m 的求和一致。",
+      "dependencies": "用 Mathlib 的有理数倒数和 Finset.sum。",
+      "hypotheses": "成员条件与区间约束保证分母为正。最低项数与互异由前置条件保证。",
+      "nonvacuity": "全区间在 N ≥ 6 时已经包含 1/2 = 1/3 + 1/6 所需的分母，禁式因此具有实质约束。",
+      "quantifiers": "对每个满足前置条件的元组断言有理数不等。",
+      "scope_and_credit": "对应印刷第 37 页的公式，两个冻结译文的独立公式原串相同。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4556aaa1f1687b07f53f00a92834f0f38c2dc4a86623f69a08e2f8db5c567c4e",
+  "repository": "lean4human/L4H-20261215-135350-BE86-UnitFractionFreeSetsAboveHalfDensity",
+  "reviewer_operation": "site-review-0_gXsWyECdsGjbKJrz17hXj2K40ofzsfItpEjdfH2NA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原段在定义最大可行集合、给出上半区例子后，紧接独立的是非问句。固定 N 的最大值存在，因此以同一区间里的有限可行见证表达严格越过固定阈值，保留了问句的真假。原书没有显式写出互异和最终量词。现代题页明确互异，允许右端重复则每条倍二链最多取一项，上半区已达到 ⌈N/2⌉。冻结稿采用互异及最终成立的精确读法。Della Pietra 的定理 1.1 和 §7 按先固定参数再令 N 充分大的次序给出统一下界。固定提交中的 erdos301Conclusion_unconditional 给出相同量词。把其正增量 δ 换为 δ/2，把阈值换为 max(1,N₀)，沿用上游的 A。若 A 中存在冻结稿所禁的等式，区间包含关系给出正性，原等式、项数和互异可组成上游 Relation，其 Inside 与 Admissible 矛盾。由 N > 0 得 (1/2+δ/2)N < (1/2+δ)N ≤ |A|。这也否定现代半密度渐近式。一般极值估计的已核文献给出分离的上下界。若冻结命题被否证，则对每个 ε > 0 和每个正阈值，都有达到该阈值的 N，使所有可行集合至多有 (1/2+ε)N 项，直接回答同一阈值问句的否定方向。",
+  "source_digest": "eec9e1a019baf7a7d812a8a9d39978836170aaa846a2d72891797ff20096d32e",
+  "target_id": "proposition"
+}
