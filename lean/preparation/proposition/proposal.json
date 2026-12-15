@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a real constant $\\varepsilon>0$",
+      "id": "fixed-positive-gap",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "正整数 $N_0$，使得对每个整数 $N\\ge N_0$",
+      "id": "eventual-interval-sizes",
+      "lean_fragment": "∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a set $A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "finite-witness",
+      "lean_fragment": "∃ A : Finset ℕ,\n      A ⊆ Finset.Icc (1 : ℕ) N ∧ admissible A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $|A|>(\\tfrac12+\\varepsilon)N$",
+      "id": "strict-cardinality",
+      "lean_fragment": "(1 / 2 + ε) * (N : ℝ) < (A.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge 2$",
+      "id": "all-tail-lengths",
+      "lean_fragment": "∀ (a m : ℕ) (b : Fin m → ℕ),\n    a ∈ A → 2 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "任意两两不同的 $a,b_1,\\ldots,b_m\\in A$",
+      "id": "same-set-and-distinctness",
+      "lean_fragment": "a ∈ A → 2 ≤ m → (∀ i, b i ∈ A) →\n    (∀ i, a ≠ b i) → Function.Injective b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{a}\\ne \\sum_{i=1}^{m}\\frac{1}{b_i}.\n$$",
+      "id": "exact-reciprocal-inequality",
+      "lean_fragment": "(a : ℚ)⁻¹ ≠ Finset.sum (Finset.univ : Finset (Fin m)) (fun i => (b i : ℚ)⁻¹)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9253a80c74b4834c299fcada5442bb56e75e7b35",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the fixed density gain, the eventual quantifier and the distinct-denominator condition explicit. It gives a single statement whose proof answers the original threshold question.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the threshold question in their 1980 monograph. Donald Della Pietra gave a positive answer in Theorem 1.1 of his 30 July 2026 draft and established the same eventual density bound in the companion Lean development.",
+      "motivation": "The upper half of the interval already avoids these reciprocal-sum relations and has density tending to one half. Erdős and Graham asked whether a construction can improve that density by a fixed positive amount.",
+      "statement": "Do there exist a real constant $\\varepsilon>0$ and a positive integer $N_0$ such that for every integer $N\\ge N_0$ there is a set $A\\subseteq\\{1,\\ldots,N\\}$ with $|A|>(\\tfrac12+\\varepsilon)N$ that satisfies the following condition?",
+      "title": "The Erdős–Graham Question on Unit-Fraction-Free Sets Above Half Density"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了固定的密度增量、对所有充分大的区间成立的量词以及分母互异条件。证明该命题即可回答原书阈值子问。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在 1980 年的专著中提出阈值问句。Donald Della Pietra 在 2026 年 7 月 30 日预印本的定理 1.1 中给出肯定答案，并在配套 Lean 开发中建立同一最终密度下界。",
+      "motivation": "区间的上半部已经避开这类倒数和等式，密度趋于一半。Erdős 与 Graham 追问能否把这一密度提高一个固定的正量。",
+      "statement": "是否存在实常数 $\\varepsilon>0$ 和正整数 $N_0$，使得对每个整数 $N\\ge N_0$，都存在集合 $A\\subseteq\\{1,\\ldots,N\\}$，满足 $|A|>(\\tfrac12+\\varepsilon)N$ 以及下述条件？",
+      "title": "Erdős–Graham 的单位分数禁式集合超半密度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-135350-BE86-UnitFractionFreeSetsAboveHalfDensity",
+  "review_scope": {
+    "boundary_cases": "允许 N = N₀、m = 2、分母 1 和 N。排除 ε = 0、m ≤ 1 和区间外分母。右端允许任意有限项数，基数等于阈值不满足严格比较。",
+    "correspondence": {
+      "conclusion": "存在这样的 ε 和 N₀，使每个 N ≥ N₀ 的见证 A 具有严格超过 (1/2 + ε)N 的基数。",
+      "correspondence": "把书中 c 写成 1/2 + ε。固定 N 时可行集合族非空且有限，所以最大基数超过 cN 等价于存在一个可行集合超过 cN。冻结中英文的量词、项数、成员、互异和两处不等号逐式对应 Lean。",
+      "definitions": "A 是 {1,…,N} 的有限子集。固定 m ≥ 2，禁式是一项组内单位分数等于 m 项组内单位分数之和，全部分母互异。Lean 用 Fin m 枚举右端，并用有理数倒数与有限和表达等式的否定。",
+      "hypotheses": "ε 为固定正实数，N₀ 为固定正整数。对每个 N ≥ N₀ 选取 A，要求 A 的所有元素位于闭区间 [1,N] 且满足禁式约束。",
+      "reviewer": "site-review-0_gXsWyECdsGjbKJrz17hXj2K40ofzsfItpEjdfH2NA",
+      "scope": "审核对象是原书第 37 页的超半密度真假子问。互异采用现代题页明确的解释，最终全称量词取原书固定密度问句的渐近读法。现代题页另问估计 f(N)，并以是否收敛到半密度的渐近式重述相邻问题。",
+      "source_statement": "Erdős 与 Graham《Old and New Problems and Results in Combinatorial Number Theory》（1980）§4，印刷第 36 页末续至第 37 页首。第 37 页原问为 “Can |Sₙ*| > cn for c > ½?”，Sₙ* 是区间中没有原段所列多项倒数关系的最大可行子集。"
+    },
+    "dependencies": "冻结声明仅导入 Mathlib。固定上游书面定理和 Lean 声明提供后续解答的依据。其 Lean 构建使用 v4.33.0-rc1、固定 Mathlib fork 和 E327 解析库，来源审核按原件作静态比对，本站目标准入与证明回执待验。",
+    "domains": "ε 和密度比较在实数中。N₀、N、m 与分母在自然数中，通过 N₀ > 0、N ≥ N₀、m ≥ 2 和 A ⊆ Icc 1 N 与原稿要求的整数域一致。倒数等式在有理数中精确判断。",
+    "nonvacuity": "N ≥ N₀ 给出无穷多个正 N。空集无法达到密度界。{2,3,6} 内有互异分母等式 1/2 = 1/3 + 1/6，所以禁式确实排除一些集合。上半区可行且密度趋于 1/2，固定正增量是额外的数学要求。",
+    "preparer": "site-publication-9253a80c74b4834c299fcada5442bb56e75e7b35",
+    "reviewer": "site-review-0_gXsWyECdsGjbKJrz17hXj2K40ofzsfItpEjdfH2NA",
+    "source_sha256": "eec9e1a019baf7a7d812a8a9d39978836170aaa846a2d72891797ff20096d32e",
+    "target_digest": "907e8915706fb611de3a19ddb40190c55c56a4e03dbb59616d0f8bdb281d74fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, end of printed page 36 through the first paragraph on page 37. The threshold question appears on printed page 37.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the threshold question. Donald Della Pietra's draft of 30 July 2026, Theorem 1.1 and Section 7, gives the positive answer. His companion Lean development establishes the same eventual density improvement.",
+    "revision": "9253a80c74b4834c299fcada5442bb56e75e7b35",
+    "sha256": "eec9e1a019baf7a7d812a8a9d39978836170aaa846a2d72891797ff20096d32e"
+  },
+  "source_digest": "eec9e1a019baf7a7d812a8a9d39978836170aaa846a2d72891797ff20096d32e",
+  "sources": {
+    "README.md": {
+      "sha256": "eec9e1a019baf7a7d812a8a9d39978836170aaa846a2d72891797ff20096d32e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet admissible : Finset ℕ → Prop := fun A =>\n  ∀ (a m : ℕ) (b : Fin m → ℕ),\n    a ∈ A → 2 ≤ m → (∀ i, b i ∈ A) →\n    (∀ i, a ≠ b i) → Function.Injective b →\n    (a : ℚ)⁻¹ ≠ Finset.sum (Finset.univ : Finset (Fin m)) (fun i => (b i : ℚ)⁻¹)\n∃ ε : ℝ, 0 < ε ∧\n  ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n    ∃ A : Finset ℕ,\n      A ⊆ Finset.Icc (1 : ℕ) N ∧ admissible A ∧\n        (1 / 2 + ε) * (N : ℝ) < (A.card : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "907e8915706fb611de3a19ddb40190c55c56a4e03dbb59616d0f8bdb281d74fc"
+  },
+  "target_id": "proposition"
+}
